@@ -1,0 +1,115 @@
+{
+  "project_name": "REVAA CONSTRUCTION",
+  "theme_archetype": {
+    "theme": "dark",
+    "archetype_primary": "Archetype 5: Jewel & Luxury (Premium, Cinematic, Moody)",
+    "archetype_secondary": "Archetype 7: Electric & Neon (Future, Cyberpunk, Glowing)",
+    "reasoning": "A masterpiece-level futuristic sports construction site demands a hybrid approach. It must feel like a premium luxury Apple launch (Archetype 5) but heavily utilize futuristic neon, dark graphite, and 3D glowing particle systems (Archetype 7)."
+  },
+  "typography": {
+    "primary_font": "Unbounded",
+    "primary_font_usage": "H1, H2, large animated typography, cinematic numbers. Provides a wide, futuristic, and premium technical feel.",
+    "secondary_font": "Manrope",
+    "secondary_font_usage": "Body copy, subtitles, UI elements, data points. Clean geometric sans for high legibility in dark mode.",
+    "rules": {
+      "headings": "uppercase, extreme tracking (tracking-tight or tracking-widest depending on context), leading-none.",
+      "body": "leading-relaxed, highly legible.",
+      "banned_fonts": ["Inter", "Space Grotesk", "Roboto", "Open Sans"]
+    }
+  },
+  "colors": {
+    "css_variables": {
+      "--background": "228 10% 4%",
+      "--foreground": "0 0% 100%",
+      "--primary": "217 100% 50%",
+      "--primary-foreground": "0 0% 100%",
+      "--accent": "25 95% 53%",
+      "--accent-foreground": "0 0% 100%",
+      "--card": "228 10% 6%",
+      "--card-foreground": "0 0% 100%",
+      "--border": "228 15% 15%",
+      "--glass-bg": "rgba(10, 11, 14, 0.6)",
+      "--glass-border": "rgba(255, 255, 255, 0.08)"
+    },
+    "palette": {
+      "obsidian_black": "#0A0B0E",
+      "graphite": "#1A1C23",
+      "neon_blue": "#0066FF",
+      "subtle_orange": "#FA6400",
+      "silver": "#8F93A2",
+      "pure_white": "#FFFFFF"
+    },
+    "rules": "Never use pure black (#000000). Use Obsidian Black (#0A0B0E). Use neon blue (#0066FF) for primary glowing accents and subtle orange (#FA6400) for secondary contrast markers (like crosshairs, data points)."
+  },
+  "layout_and_spacing": {
+    "philosophy": "Let the 3D dominate. UI should be minimal, floating, and architectural.",
+    "container_padding": "p-8 md:p-16 lg:p-24",
+    "grid_system": "Bento grids for project showcases, but massive asymmetrical absolute positioning for cinematic text over the 3D canvas.",
+    "navbar": "Floating transparent glassmorphism (backdrop-blur-xl, bg-glass-bg, border-b border-glass-border), sticky z-50.",
+    "z_index_hierarchy": {
+      "3d_canvas": "-10",
+      "background_overlays": "0",
+      "text_content": "10",
+      "glass_ui": "20",
+      "navbar": "50",
+      "modals": "100"
+    }
+  },
+  "motion_and_3d": {
+    "tech_stack": "React Three Fiber (R3F) + Drei + GSAP ScrollTrigger + Framer Motion. Use .js extensions, not .tsx.",
+    "scroll_behavior": "The scroll should NOT move the page down immediately. Instead, use GSAP ScrollTrigger to tie scroll position to the 3D camera position and rotation. It's a cinematic journey. The HTML UI fades in and out based on scroll progress while the 3D scene transitions.",
+    "scene_composition": {
+      "opening": "Dark void. Particle system forming an arena. Point lights turn on sequentially.",
+      "basketball": "Glossy reflective floor (MeshReflectorMaterial), glowing neon lines, cinematic fog (fogExp2).",
+      "badminton": "Motion trails on shuttlecock, dramatic top-down spotlights.",
+      "swimming_pool": "Water caustics (use customized water shader), rain particles, glowing underwater lights.",
+      "sports_city": "Macro zoom out. Glowing wireframe/hologram style for distant buildings."
+    },
+    "ui_animations": {
+      "magnetic_buttons": "Use Framer Motion to create magnetic hover effects on all buttons.",
+      "text_reveal": "Staggered letter reveal for large headings.",
+      "glass_panels": "Subtle border tracing/shimmer effects."
+    }
+  },
+  "components": {
+    "buttons": "Minimal text. Glass or solid graphite background. 1px glowing neon border on hover. Include a subtle scanning line or glow effect. MUST include data-testid.",
+    "forms": "Futuristic command center style. Floating labels, 1px bottom border that glows neon blue on focus. No chunky white backgrounds.",
+    "cards": "Project showcase cards should use the 'Tracing Beam' or 'Glassmorphism' effect. Dark backgrounds, high-resolution images, delicate 1px borders."
+  },
+  "image_urls": [
+    {
+      "category": "Basketball Arena Reference/Texture",
+      "url": "https://static.prod-images.emergentagent.com/jobs/66f16335-722f-4e83-8d9e-fe4fe807b395/images/b7da6c1c11be7bad2cdaca0d8face061ec55516c68da495936bc3a36b3c89a89.png",
+      "description": "Futuristic indoor basketball court, luxury black hardwood, glowing neon blue sidelines."
+    },
+    {
+      "category": "Swimming Pool Reference/Texture",
+      "url": "https://static.prod-images.emergentagent.com/jobs/66f16335-722f-4e83-8d9e-fe4fe807b395/images/6be00e590ff58862b26c031cb54afeba29f3c6b049390ffd3a52442afe0c3fbb.png",
+      "description": "Futuristic luxury infinity swimming pool at night, glowing blue underwater lighting."
+    },
+    {
+      "category": "Sports City Project Showcase",
+      "url": "https://static.prod-images.emergentagent.com/jobs/66f16335-722f-4e83-8d9e-fe4fe807b395/images/706e5c803aa784abd3e5e3f421c98a6629ff1f0719c33db035c57149bb066f15.png",
+      "description": "Cinematic drone shot of a futuristic sports city complex at night."
+    },
+    {
+      "category": "UI Texture / Material",
+      "url": "https://static.prod-images.emergentagent.com/jobs/66f16335-722f-4e83-8d9e-fe4fe807b395/images/d2d408435477b38004b0ec9632b629e554eed425e7e971b3ec1ba3c25b30d822.png",
+      "description": "Abstract luxury dark UI background texture, graphite metallic surface."
+    }
+  ],
+  "testing": {
+    "requirements": "All interactive and key informational elements MUST include a data-testid attribute in kebab-case. Example: data-testid='hero-cta-button', data-testid='contact-form-submit'."
+  },
+  "instructions_to_main_agent": [
+    "Build the UI in React (.js files, NOT .tsx).",
+    "Use tailwindcss for all styling.",
+    "Initialize a React Three Fiber Canvas that covers the entire screen (fixed position, z-index -10).",
+    "Use GSAP ScrollTrigger to manipulate the R3F camera position/rotation as the user scrolls down the page, transitioning them through the Opening -> Basketball -> Badminton -> Pool -> City sections.",
+    "HTML text should overlay the 3D canvas, fading in/out based on scroll position.",
+    "Use the provided image URLs in the Project Showcase section or as textures in the 3D scene.",
+    "Implement glassmorphism for the navbar and contact form.",
+    "Use Framer Motion for magnetic buttons and UI micro-interactions.",
+    "Strictly follow the color palette (Obsidian Black, Neon Blue, Subtle Orange) and typography (Unbounded for headings, Manrope for body)."
+  ]
+}
