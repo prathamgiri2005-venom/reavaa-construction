@@ -84,8 +84,40 @@ webpackConfig.devServer = (devServerConfig) => {
 // Wrap with visual edits (automatically adds babel plugin, dev server, and overlay in dev mode)
 if (isDevServer) {
   try {
+    // Patch visual-edits babel plugin to skip files in /components/three/
+    // (R3F primitives cannot accept babel-injected x-line-number attribute)
+    try {
+      const vePath = require.resolve("@emergentbase/visual-edits/babel-plugin");
+      const veBabelModule = require(vePath);
+      if (veBabelModule && !veBabelModule.__patched_for_three) {
+        const originalDefault = veBabelModule.default;
+        const patched = function patchedVisualEditsPlugin(babel, opts) {
+          const result = originalDefault(babel, opts);
+          const origVisitor = result.visitor || {};
+          const wrappedVisitor = {};
+          for (const key of Object.keys(origVisitor)) {
+            const orig = origVisitor[key];
+            wrappedVisitor[key] = function (jsxPath, state) {
+              const fname = state && state.filename ? state.filename : "";
+              if (/components[\\/]three[\\/]/.test(fname)) return;
+              return typeof orig === "function" ? orig.apply(this, arguments) : undefined;
+            };
+          }
+          return Object.assign({}, result, { visitor: wrappedVisitor });
+        };
+        // Replace the cached module.exports entirely
+        const cached = require.cache[vePath];
+        if (cached) {
+          const newExports = { __esModule: true, default: patched, __patched_for_three: true };
+          cached.exports = newExports;
+        }
+        console.log("[craco] visual-edits babel plugin patched to skip /components/three/");
+      }
+    } catch (patchErr) {
+      console.warn("[craco] visual-edits patch failed:", patchErr && patchErr.message);
+    }
     const { withVisualEdits } = require("@emergentbase/visual-edits/craco");
-    webpackConfig = withVisualEdits(webpackConfig);
+    webpackConfig = withVisualEdits(webpackConfig, { enableVisualEdits: false });
   } catch (err) {
     if (err.code === 'MODULE_NOT_FOUND' && err.message.includes('@emergentbase/visual-edits/craco')) {
       console.warn(
