@@ -54,9 +54,10 @@ export default function Hero() {
           </div>
           <h1
             data-testid="hero-headline"
+            aria-label="Building the future of sports."
             className="font-display font-light tracking-tight leading-[0.92] text-[12vw] md:text-[8.5vw] lg:text-[7.4vw]"
           >
-            BUILDING THE<br />
+            BUILDING THE{" "}<br />
             <span className="text-neon glow-text">FUTURE</span> OF SPORTS<span className="text-ember">.</span>
           </h1>
 
